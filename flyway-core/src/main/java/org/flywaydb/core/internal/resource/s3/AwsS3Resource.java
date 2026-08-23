@@ -80,10 +80,7 @@ public class AwsS3Resource extends LoadableResource {
     }
 
     @Override
-    public int calculateChecksum()
-    {
-        int checksum;
-        
+    public int calculateChecksum() {
         S3Client s3 = S3ClientFactory.getClient();
         try {
             GetObjectAttributesRequest.Builder builder = GetObjectAttributesRequest.builder().bucket(bucketName).key(s3ObjectSummary.key()).objectAttributes(ObjectAttributes.CHECKSUM);
@@ -91,12 +88,10 @@ public class AwsS3Resource extends LoadableResource {
             GetObjectAttributesResponse response = s3.getObjectAttributes(request);
             String encodedChecksum = response.checksum().checksumCRC32();
             byte[] checksumBytes = Base64.getDecoder().decode(encodedChecksum);
-            checksum = ByteBuffer.wrap(checksumBytes).getInt();
+            return ByteBuffer.wrap(checksumBytes).getInt();
         } catch (AwsServiceException e) {
             LOG.warn("Falling back to computed checksum due to failure to get object checksum from s3: " + e.getMessage());
-            checksum = super.calculateChecksum();
+            return super.calculateChecksum();
         }
-        
-        return checksum;
     }
 }
