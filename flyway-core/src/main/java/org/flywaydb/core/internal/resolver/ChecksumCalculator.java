@@ -27,24 +27,6 @@ public class ChecksumCalculator {
      * @return The crc-32 checksum of the bytes.
      */
     public static int calculate(LoadableResource... loadableResources) {
-        int checksum;
-
-
-
-
-            checksum = loadableResources[0].calculateChecksum();
-
-
-
-
-
-
-
-
-
-
-
-
-        return checksum;
+        return loadableResources[0].calculateChecksum();
     }
 }

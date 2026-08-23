@@ -36,23 +36,17 @@ public abstract class LoadableResource implements Resource, Comparable<LoadableR
      */
     public abstract Reader read();
 
-
-
-
-
-
-
-
-
-
-
     @Override
     public int compareTo(LoadableResource o) {
         return getRelativePath().compareTo(o.getRelativePath());
     }
-    
-    public int calculateChecksum()
-    {
+
+    /**
+     * Calculates the checksum of this resource. The checksum is encoding and line-ending independent.
+     *
+     * @return The crc-32 checksum of the bytes.
+     */
+    public int calculateChecksum() {
         final CRC32 crc32 = new CRC32();
 
         BufferedReader bufferedReader = null;
